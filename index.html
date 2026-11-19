@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>أسطورة | متجر التطبيقات والألعاب الحقيقي</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#070a18; --bg2:#0b1026; --surface:#111735; --surface2:#182048; --overlay:#1d2654;
+  --line:rgba(139,152,255,.16); --line2:rgba(139,152,255,.32);
+  --ink:#eef1ff; --muted:#9aa3cf; --dim:#6b74a3;
+  --violet:#7c5cff; --blue:#2f7bff; --cyan:#22d3ee; --magenta:#ff3d9a; --amber:#ffb020;
+  --green:#2fe6a7; --red:#ff5470;
+  --grad-main:linear-gradient(100deg,#7c5cff,#2f7bff 45%,#22d3ee);
+  --grad-hot:linear-gradient(100deg,#ff3d9a,#ffb020);
+  --r-lg:22px; --r-md:16px; --nav-h:74px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;overflow-x:hidden;line-height:1.6}
+::selection{background:rgba(124,92,255,.45)}
+::-webkit-scrollbar{width:11px;height:11px}
+::-webkit-scrollbar-track{background:#0a0e22}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--violet),var(--blue));border-radius:99px;border:2px solid #0a0e22}
+*{scrollbar-width:thin;scrollbar-color:#5b4bd6 #0a0e22}
+.bg-fx{position:fixed;inset:0;z-index:-2;background:
+  radial-gradient(1100px 620px at 85% -10%,rgba(124,92,255,.22),transparent 60%),
+  radial-gradient(900px 560px at 8% 12%,rgba(47,123,255,.16),transparent 60%),
+  radial-gradient(1000px 700px at 50% 115%,rgba(255,61,154,.12),transparent 60%),
+  linear-gradient(180deg,var(--bg),var(--bg2) 55%,var(--bg));}
+.blob{position:fixed;border-radius:50%;filter:blur(90px);opacity:.5;z-index:-1;pointer-events:none;animation:drift 26s ease-in-out infinite alternate}
+.blob.b1{width:520px;height:520px;top:-160px;left:-120px;background:radial-gradient(circle,#7c5cff55,#2f7bff22 70%)}
+.blob.b2{width:460px;height:460px;top:38%;right:-180px;background:radial-gradient(circle,#ff3d9a3d,#ffb02018 70%);animation-delay:-9s}
+.blob.b3{width:420px;height:420px;bottom:-140px;left:30%;background:radial-gradient(circle,#22d3ee33,#2fe6a71a 70%);animation-delay:-17s}
+@keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(60px,-50px) scale(1.15)}}
+.wrap{max-width:1240px;margin:0 auto;padding:0 22px}
+nav{position:fixed;top:0;left:0;right:0;height:var(--nav-h);z-index:50;display:flex;align-items:center;
+  background:rgba(9,12,30,.72);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--line);transition:box-shadow .3s}
+nav.scrolled{box-shadow:0 12px 40px rgba(3,5,16,.6)}
+.nav-in{display:flex;align-items:center;gap:18px;width:100%}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:1.35rem;text-decoration:none;color:var(--ink);flex-shrink:0}
+.logo-mark{width:40px;height:40px;border-radius:13px;background:var(--grad-main);display:grid;place-items:center;font-size:1.25rem;
+  box-shadow:0 0 22px rgba(124,92,255,.55);animation:pulseGlow 3.4s ease-in-out infinite}
+@keyframes pulseGlow{0%,100%{box-shadow:0 0 16px rgba(124,92,255,.45)}50%{box-shadow:0 0 30px rgba(34,211,238,.6)}}
+.logo b{background:var(--grad-main);-webkit-background-clip:text;background-clip:text;color:transparent}
+.nav-links{display:flex;gap:4px;margin-inline-start:8px}
+.nav-links a{color:var(--muted);text-decoration:none;font-weight:700;font-size:.95rem;padding:9px 15px;border-radius:99px;transition:.25s}
+.nav-links a:hover{color:var(--ink);background:rgba(124,92,255,.12)}
+.nav-links a.active{color:#fff;background:linear-gradient(100deg,rgba(124,92,255,.35),rgba(47,123,255,.3));box-shadow:inset 0 0 0 1px var(--line2)}
+.nav-tools{margin-inline-start:auto;display:flex;align-items:center;gap:10px}
+.searchbox{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:8px 16px;min-width:230px;transition:.25s}
+.searchbox:focus-within{border-color:var(--violet);box-shadow:0 0 0 3px rgba(124,92,255,.18)}
+.searchbox input{background:none;border:none;outline:none;color:var(--ink);font-family:inherit;font-size:.9rem;width:100%}
+.searchbox input::placeholder{color:var(--dim)}
+.icon-btn{position:relative;width:42px;height:42px;border-radius:13px;border:1px solid var(--line);background:var(--surface);color:var(--ink);
+  cursor:pointer;font-size:1.05rem;display:grid;place-items:center;transition:.25s;flex-shrink:0}
+.icon-btn:hover{border-color:var(--violet);transform:translateY(-2px);box-shadow:0 6px 18px rgba(124,92,255,.25)}
+.badge{position:absolute;top:-6px;left:-6px;min-width:20px;height:20px;padding:0 5px;border-radius:99px;background:var(--grad-hot);
+  color:#1a0a12;font-size:.7rem;font-weight:900;display:grid;place-items:center;box-shadow:0 0 12px rgba(255,61,154,.6)}
+.menu-btn{display:none}
+header.hero{padding:calc(var(--nav-h) + 54px) 0 30px;position:relative}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:34px;align-items:center}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-size:.82rem;font-weight:800;color:var(--cyan);
+  background:rgba(34,211,238,.1);border:1px solid rgba(34,211,238,.3);padding:6px 14px;border-radius:99px;margin-bottom:18px}
+.kicker .dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green);animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.35}}
+h1.title{font-size:clamp(2.1rem,4.6vw,3.5rem);font-weight:900;line-height:1.25;margin-bottom:14px}
+h1.title .shine{background:linear-gradient(100deg,#a78bff,#2f7bff 40%,#22d3ee 70%,#ff3d9a);background-size:220% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:220% 0}}
+.hero p.lead{color:var(--muted);font-size:1.06rem;max-width:520px;margin-bottom:26px}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:30px}
+.btn{border:none;cursor:pointer;font-family:inherit;font-weight:800;font-size:.95rem;border-radius:14px;padding:13px 26px;transition:.25s;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.btn-primary{background:var(--grad-main);color:#fff;box-shadow:0 10px 30px rgba(80,90,255,.4)}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 16px 40px rgba(80,90,255,.55)}
+.btn-ghost{background:rgba(124,92,255,.1);color:var(--ink);border:1px solid var(--line2)}
+.btn-ghost:hover{background:rgba(124,92,255,.2);transform:translateY(-3px)}
+.stats{display:flex;gap:26px;flex-wrap:wrap}
+.stat b{display:block;font-size:1.5rem;font-weight:900;background:var(--grad-main);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{color:var(--dim);font-size:.85rem;font-weight:700}
+.featured{position:relative;border-radius:var(--r-lg);overflow:hidden;border:1px solid var(--line2);
+  box-shadow:0 30px 80px rgba(3,5,18,.7),0 0 60px rgba(124,92,255,.15);aspect-ratio:16/10.4;background:var(--surface)}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity .8s;display:flex;flex-direction:column;justify-content:flex-end;padding:26px}
+.slide.on{opacity:1}
+.slide .art{position:absolute;inset:0;display:grid;place-items:center;font-size:6.4rem;text-shadow:0 20px 60px rgba(0,0,0,.5)}
+.slide .shade{position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgba(5,7,20,.88))}
+.slide .info{position:relative;z-index:2}
+.slide .tag{font-size:.72rem;font-weight:900;padding:4px 12px;border-radius:99px;background:rgba(255,255,255,.14);display:inline-block;margin-bottom:8px}
+.slide h3{font-size:1.5rem;font-weight:900}
+.slide .meta{color:#cfd6ff;font-size:.85rem;font-weight:700;display:flex;gap:12px;align-items:center;margin:4px 0 12px}
+.slide .btn{padding:9px 20px;font-size:.85rem}
+.dots{position:absolute;bottom:14px;left:18px;display:flex;gap:7px;z-index:3}
+.dots button{width:9px;height:9px;border-radius:99px;border:none;background:rgba(255,255,255,.3);cursor:pointer;transition:.3s;padding:0}
+.dots button.on{width:26px;background:var(--cyan);box-shadow:0 0 10px var(--cyan)}
+section.store-sec{padding:52px 0 14px;scroll-margin-top:calc(var(--nav-h) + 14px)}
+.sec-head{display:flex;align-items:flex-end;gap:16px;margin-bottom:20px;flex-wrap:wrap}
+.sec-head .ic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:1.5rem;flex-shrink:0}
+.sec-head h2{font-size:1.7rem;font-weight:900;line-height:1.2}
+.sec-head p{color:var(--dim);font-size:.9rem;font-weight:600}
+.sec-head .count{margin-inline-start:auto;color:var(--muted);font-size:.85rem;font-weight:800;background:var(--surface);border:1px solid var(--line);padding:6px 14px;border-radius:99px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.chip{border:1px solid var(--line);background:var(--surface);color:var(--muted);font-family:inherit;font-weight:800;font-size:.83rem;
+  padding:8px 16px;border-radius:99px;cursor:pointer;transition:.22s}
+.chip:hover{color:var(--ink);border-color:var(--line2);transform:translateY(-2px)}
+.chip.on{color:#fff;border-color:transparent}
+#apps .chip.on{background:linear-gradient(100deg,var(--violet),var(--blue));box-shadow:0 6px 18px rgba(90,90,255,.35)}
+#games .chip.on{background:linear-gradient(100deg,var(--magenta),#b23dff);box-shadow:0 6px 18px rgba(255,61,154,.3)}
+#topup .chip.on{background:linear-gradient(100deg,var(--amber),#ff7a3d);color:#241000;box-shadow:0 6px 18px rgba(255,176,32,.3)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:16px}
+.card{background:linear-gradient(160deg,var(--surface),#0e1330);border:1px solid var(--line);border-radius:var(--r-md);
+  padding:18px;position:relative;overflow:hidden;transition:.3s;cursor:pointer;animation:pop .5s both}
+@keyframes pop{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.card:hover{transform:translateY(-6px);border-color:var(--line2);box-shadow:0 20px 46px rgba(3,5,18,.6)}
+.card-top{display:flex;gap:13px;align-items:center;margin-bottom:12px}
+.app-ic{width:60px;height:60px;border-radius:17px;display:grid;place-items:center;font-size:1.8rem;flex-shrink:0;
+  box-shadow:0 8px 20px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.25)}
+.card h3{font-size:1.02rem;font-weight:800;line-height:1.35}
+.card .dev{color:var(--dim);font-size:.78rem;font-weight:700}
+.card .desc{color:var(--muted);font-size:.83rem;min-height:40px;margin-bottom:12px;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card-meta{display:flex;align-items:center;gap:10px;font-size:.78rem;font-weight:800;color:var(--muted);margin-bottom:14px;flex-wrap:wrap}
+.rate{color:var(--amber)}
+.pill{padding:2px 10px;border-radius:99px;font-size:.7rem;font-weight:900}
+.pill.free{background:rgba(47,230,167,.12);color:var(--green);border:1px solid rgba(47,230,167,.3)}
+.pill.paid{background:rgba(255,176,32,.12);color:var(--amber);border:1px solid rgba(255,176,32,.3)}
+.pill.hot{background:rgba(255,61,154,.14);color:var(--magenta);border:1px solid rgba(255,61,154,.35)}
+.card-actions{display:flex;gap:8px}
+.get-btn{flex:1;border:none;cursor:pointer;font-family:inherit;font-weight:900;font-size:.85rem;border-radius:11px;padding:10px;
+  background:rgba(124,92,255,.16);color:#cfc4ff;border:1px solid rgba(124,92,255,.35);transition:.25s;position:relative;overflow:hidden; text-decoration: none; text-align: center;}
+.get-btn:hover{background:var(--grad-main);color:#fff;box-shadow:0 8px 20px rgba(90,90,255,.4)}
+.get-btn.done{background:rgba(47,230,167,.14);color:var(--green);border-color:rgba(47,230,167,.4)}
+.fav-btn{width:41px;border-radius:11px;border:1px solid var(--line);background:var(--surface2);color:var(--dim);cursor:pointer;font-size:1rem;transition:.25s}
+.fav-btn:hover{color:var(--magenta);border-color:rgba(255,61,154,.4)}
+.fav-btn.on{color:var(--magenta);background:rgba(255,61,154,.12);border-color:rgba(255,61,154,.45)}
+.empty{grid-column:1/-1;text-align:center;color:var(--dim);padding:44px;border:1px dashed var(--line2);border-radius:var(--r-md);font-weight:700}
+#topup .sec-head .ic{background:linear-gradient(140deg,#ffb020,#ff5e3d);box-shadow:0 8px 24px rgba(255,140,40,.35)}
+#apps .sec-head .ic{background:linear-gradient(140deg,var(--violet),var(--blue));box-shadow:0 8px 24px rgba(90,90,255,.35)}
+#games .sec-head .ic{background:linear-gradient(140deg,var(--magenta),#8b3dff);box-shadow:0 8px 24px rgba(255,61,154,.3)}
+.topup-layout{display:grid;grid-template-columns:1fr 360px;gap:18px;align-items:start}
+.topup-games{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.tg-card{background:linear-gradient(160deg,var(--surface),#101430);border:1px solid var(--line);border-radius:var(--r-md);padding:16px 12px;
+  text-align:center;cursor:pointer;transition:.25s;position:relative;overflow:hidden}
+.tg-card .app-ic{margin:0 auto 10px;width:56px;height:56px;font-size:1.6rem}
+.tg-card h4{font-size:.9rem;font-weight:800}
+.tg-card small{color:var(--dim);font-weight:700;font-size:.72rem}
+.tg-card:hover{transform:translateY(-4px);border-color:var(--line2)}
+.tg-card.sel{border-color:var(--amber);box-shadow:0 0 0 3px rgba(255,176,32,.18),0 14px 34px rgba(255,140,40,.15)}
+.tg-card.sel::after{content:'✓';position:absolute;top:8px;left:8px;width:22px;height:22px;border-radius:50%;background:var(--amber);color:#241000;font-weight:900;font-size:.8rem;display:grid;place-items:center}
+.checkout{background:linear-gradient(165deg,var(--surface2),var(--surface));border:1px solid var(--line2);border-radius:var(--r-lg);padding:22px;position:sticky;top:calc(var(--nav-h) + 16px)}
+.checkout h3{font-size:1.1rem;font-weight:900;margin-bottom:4px}
+.checkout .sub{color:var(--dim);font-size:.8rem;font-weight:700;margin-bottom:16px}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:.8rem;font-weight:800;color:var(--muted);margin-bottom:6px}
+.field input{width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:11px;padding:11px 14px;color:var(--ink);font-family:inherit;font-size:.9rem;outline:none;transition:.25s}
+.field input:focus{border-color:var(--amber);box-shadow:0 0 0 3px rgba(255,176,32,.15)}
+.packs{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:16px}
+.pack{border:1px solid var(--line);background:var(--bg2);border-radius:12px;padding:11px 8px;text-align:center;cursor:pointer;transition:.22s;font-family:inherit;color:var(--ink)}
+.pack b{display:block;font-size:.92rem;font-weight:900}
+.pack small{color:var(--amber);font-weight:800;font-size:.78rem}
+.pack .bonus{display:block;font-size:.66rem;color:var(--green);font-weight:800}
+.pack:hover{border-color:var(--line2);transform:translateY(-2px)}
+.pack.sel{border-color:var(--amber);background:rgba(255,176,32,.1);box-shadow:0 0 0 3px rgba(255,176,32,.14)}
+.pay-methods{display:flex;gap:8px;margin-bottom:16px}
+.pay{flex:1;border:1px solid var(--line);background:var(--bg2);border-radius:11px;padding:9px 4px;text-align:center;cursor:pointer;font-family:inherit;color:var(--muted);font-weight:800;font-size:.74rem;transition:.22s}
+.pay .pi{display:block;font-size:1.15rem;margin-bottom:2px}
+.pay.sel{border-color:var(--cyan);color:var(--ink);background:rgba(34,211,238,.08);box-shadow:0 0 0 3px rgba(34,211,238,.12)}
+.total-row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-top:1px dashed var(--line2);margin-bottom:14px;font-weight:800}
+.total-row b{font-size:1.35rem;color:var(--amber)}
+.buy-btn{width:100%;border:none;cursor:pointer;font-family:inherit;font-weight:900;font-size:1rem;border-radius:13px;padding:14px;
+  background:var(--grad-hot);color:#2a0d00;box-shadow:0 12px 30px rgba(255,120,60,.35);transition:.25s}
+.buy-btn:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgba(255,120,60,.5)}
+.buy-btn:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+.secure-note{text-align:center;color:var(--dim);font-size:.72rem;font-weight:700;margin-top:10px}
+.scrim{position:fixed;inset:0;background:rgba(4,6,18,.7);backdrop-filter:blur(6px);z-index:80;opacity:0;pointer-events:none;transition:.3s}
+.scrim.show{opacity:1;pointer-events:auto}
+.modal{position:fixed;top:50%;left:50%;transform:translate(-50%,-46%) scale(.94);width:min(560px,calc(100vw - 36px));max-height:86vh;overflow-y:auto;
+  background:linear-gradient(170deg,var(--overlay),var(--surface));border:1px solid var(--line2);border-radius:var(--r-lg);z-index:90;
+  padding:26px;opacity:0;pointer-events:none;transition:.35s cubic-bezier(.2,.9,.3,1.2);box-shadow:0 40px 100px rgba(0,0,0,.7)}
+.modal.show{opacity:1;pointer-events:auto;transform:translate(-50%,-50%) scale(1)}
+.modal .close-x{position:absolute;top:14px;left:14px;width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:var(--surface2);color:var(--muted);cursor:pointer}
+.m-hero{display:flex;gap:16px;align-items:center;margin-bottom:16px}
+.m-hero .app-ic{width:78px;height:78px;font-size:2.3rem;border-radius:21px}
+.m-hero h3{font-size:1.35rem;font-weight:900}
+.m-stats{display:flex;background:var(--bg2);border:1px solid var(--line);border-radius:14px;margin-bottom:16px;overflow:hidden}
+.m-stat{flex:1;text-align:center;padding:12px 6px;border-inline-start:1px solid var(--line)}
+.m-stat:first-child{border:none}
+.m-stat b{display:block;font-weight:900;font-size:1rem}
+.m-stat span{color:var(--dim);font-size:.7rem;font-weight:800}
+.shots{display:flex;gap:10px;overflow-x:auto;padding-bottom:10px;margin-bottom:14px}
+.shot{min-width:130px;height:190px;border-radius:14px;display:grid;place-items:center;font-size:2.4rem;border:1px solid var(--line2);flex-shrink:0}
+.m-desc{color:var(--muted);font-size:.9rem;margin-bottom:18px}
+.drawer{position:fixed;top:0;bottom:0;left:0;width:min(400px,92vw);background:linear-gradient(170deg,var(--overlay),var(--surface));
+  border-inline-end:1px solid var(--line2);z-index:90;transform:translateX(-105%);transition:.4s cubic-bezier(.2,.9,.3,1);display:flex;flex-direction:column}
+.drawer.show{transform:none}
+.drawer-head{padding:20px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px}
+.drawer-head h3{font-weight:900;font-size:1.1rem;flex:1}
+.drawer-body{flex:1;overflow-y:auto;padding:16px}
+.lib-item{display:flex;gap:12px;align-items:center;background:var(--bg2);border:1px solid var(--line);border-radius:13px;padding:11px;margin-bottom:10px}
+.lib-item .app-ic{width:46px;height:46px;font-size:1.3rem;border-radius:13px}
+.lib-item h4{font-size:.9rem;font-weight:800;flex:1}
+.lib-item small{display:block;color:var(--green);font-size:.7rem;font-weight:800}
+.lib-item button{border:1px solid rgba(255,84,112,.35);background:rgba(255,84,112,.08);color:var(--red);border-radius:9px;padding:6px 11px;cursor:pointer;font-family:inherit;font-weight:800;font-size:.74rem}
+.toasts{position:fixed;bottom:22px;right:22px;z-index:120;display:flex;flex-direction:column;gap:10px;max-width:min(360px,90vw)}
+.toast{background:linear-gradient(160deg,var(--overlay),var(--surface2));border:1px solid var(--line2);border-radius:14px;padding:13px 17px;
+  display:flex;gap:11px;align-items:center;font-weight:800;font-size:.87rem;box-shadow:0 18px 44px rgba(0,0,0,.55);animation:toastIn .4s both}
+.toast.out{animation:toastOut .35s both}
+@keyframes toastIn{from{opacity:0;transform:translateX(60px)}to{opacity:1;transform:none}}
+@keyframes toastOut{to{opacity:0;transform:translateX(60px)}}
+.toast .t-ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;flex-shrink:0}
+.toast.ok .t-ic{background:rgba(47,230,167,.15)}
+.toast.info .t-ic{background:rgba(34,211,238,.15)}
+.toast.warn .t-ic{background:rgba(255,176,32,.15)}
+.toast.err .t-ic{background:rgba(255,84,112,.15)}
+footer{margin-top:70px;border-top:1px solid var(--line);padding:34px 0;background:rgba(8,11,26,.6)}
+.foot-in{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.foot-in p{color:var(--dim);font-size:.83rem;font-weight:700}
+.foot-links{margin-inline-start:auto;display:flex;gap:16px}
+.foot-links a{color:var(--muted);text-decoration:none;font-size:.83rem;font-weight:800}
+.reveal{opacity:0;transform:translateY(28px);transition:.7s cubic-bezier(.2,.8,.3,1)}
+.reveal.vis{opacity:1;transform:none}
+button:active,.chip:active,.tg-card:active,.pack:active{transform:scale(.97)}
+.mobile-search{display:none}
+@media(max-width:1020px){
+  .hero-grid{grid-template-columns:1fr}
+  .topup-layout{grid-template-columns:1fr}
+  .checkout{position:static}
+  .searchbox{min-width:0;flex:1}
+}
+@media(max-width:760px){
+  .nav-links{position:fixed;top:var(--nav-h);right:0;left:0;background:rgba(9,12,30,.97);flex-direction:column;padding:14px 20px;gap:6px;
+    border-bottom:1px solid var(--line2);transform:translateY(-130%);transition:.35s;z-index:-1}
+  .nav-links.open{transform:none}
+  .menu-btn{display:grid}
+  .searchbox{display:none}
+  .featured{aspect-ratio:16/12}
+  .mobile-search{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);
+    border-radius:99px;padding:9px 16px;margin:calc(var(--nav-h) + 14px) 22px 0}
+  .mobile-search input{background:none;border:none;outline:none;color:var(--ink);font-family:inherit;font-size:.9rem;width:100%}
+  header.hero{padding-top:20px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<div class="bg-fx"></div><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+
+<nav id="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="#top"><span class="logo-mark">⚡</span><span>متجر <b>أسطورة</b></span></a>
+    <div class="nav-links" id="navLinks">
+      <a href="#apps" data-sec="apps">📱 التطبيقات</a>
+      <a href="#games" data-sec="games">🎮 الألعاب</a>
+      <a href="#topup" data-sec="topup">💎 شحن الألعاب</a>
+    </div>
+    <div class="nav-tools">
+      <div class="searchbox">🔍<input id="search" type="text" placeholder="ابحث عن تطبيق أو لعبة..."></div>
+      <button class="icon-btn" id="soundBtn" title="الصوت">🔊</button>
+      <button class="icon-btn" id="libBtn" title="مكتبتي">📚<span class="badge" id="libCount" hidden>0</span></button>
+      <button class="icon-btn menu-btn" id="menuBtn">☰</button>
+    </div>
+  </div>
+</nav>
+<div class="mobile-search">🔍<input id="searchM" type="text" placeholder="ابحث عن تطبيق أو لعبة..."></div>
+
+<header class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="kicker"><span class="dot"></span> تنزيلات حقيقية مباشرة من GitHub</span>
+      <h1 class="title">كل ما هو <span class="shine">أسطوري</span><br>بين يديك الآن ⚡</h1>
+      <p class="lead">متجر تطبيقات وألعاب فعلي. اضغط تثبيت وسيبدأ التنزيل فوراً. تصميم خرافي وتجربة مستخدم لا تُنسى.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#games">🎮 استكشف الألعاب</a>
+        <a class="btn btn-ghost" href="#topup">💎 اشحن الآن</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>+١٢٠٠</b><span>تطبيق ولعبة</span></div>
+        <div class="stat"><b>٤.٩ ★</b><span>تقييم المستخدمين</span></div>
+        <div class="stat"><b>APK</b><span>ملفات أصلية 100%</span></div>
+      </div>
+    </div>
+    <div class="featured" id="featured"></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="store-sec reveal" id="apps">
+    <div class="sec-head">
+      <div class="ic">📱</div>
+      <div><h2>قسم التطبيقات</h2><p>أدوات يومية بقوة أسطورية</p></div>
+      <span class="count" id="appsCount"></span>
+    </div>
+    <div class="chips" id="appsChips"></div>
+    <div class="grid" id="appsGrid"></div>
+  </section>
+
+  <section class="store-sec reveal" id="games">
+    <div class="sec-head">
+      <div class="ic">🎮</div>
+      <div><h2>قسم الألعاب</h2><p>عوالم بانتظارك.. اختر مغامرتك</p></div>
+      <span class="count" id="gamesCount"></span>
+    </div>
+    <div class="chips" id="gamesChips"></div>
+    <div class="grid" id="gamesGrid"></div>
+  </section>
+
+  <section class="store-sec reveal" id="topup">
+    <div class="sec-head">
+      <div class="ic">💎</div>
+      <div><h2>شحن الألعاب</h2><p>جواهر وشدات وبطاقات — تصل خلال ثوانٍ</p></div>
+      <span class="count">⚡ تسليم فوري</span>
+    </div>
+    <div class="chips"><span class="chip on" style="cursor:default">🔥 الأكثر شحنًا</span></div>
+    <div class="topup-layout">
+      <div class="topup-games" id="topupGames"></div>
+      <aside class="checkout">
+        <h3>🧾 إتمام الشحن</h3>
+        <p class="sub" id="coSub">اختر لعبة وباقة لإتمام الطلب</p>
+        <div class="field"><label>معرّف اللاعب (ID)</label><input id="playerId" type="text" inputmode="numeric" placeholder="مثال: 512348769"></div>
+        <div class="field"><label>اختر الباقة</label><div class="packs" id="packs"></div></div>
+        <div class="field"><label>طريقة الدفع</label>
+          <div class="pay-methods" id="pays">
+            <button class="pay sel" data-pay="بطاقة مدى"><span class="pi">💳</span>مدى</button>
+            <button class="pay" data-pay="Apple Pay"><span class="pi">🍎</span>Apple Pay</button>
+            <button class="pay" data-pay="محفظة أسطورة"><span class="pi">👛</span>المحفظة</button>
+          </div>
+        </div>
+        <div class="total-row"><span>الإجمالي</span><b id="total">— ر.س</b></div>
+        <button class="buy-btn" id="buyBtn" disabled>⚡ اشحن الآن</button>
+        <p class="secure-note">🔒 دفع مشفّر ١٠٠٪ · استرداد خلال ٢٤ ساعة</p>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-in">
+    <a class="logo" href="#top" style="font-size:1.05rem"><span class="logo-mark" style="width:32px;height:32px;font-size:1rem">⚡</span> متجر <b>أسطورة</b></a>
+    <p>© ٢٠٢٦ متجر أسطورة — صُنع بشغف للاعبين العرب 🎮</p>
+    <div class="foot-links"><a href="#apps">التطبيقات</a><a href="#games">الألعاب</a><a href="#topup">الشحن</a></div>
+  </div>
+</footer>
+
+<div class="scrim" id="scrim"></div>
+<div class="modal" id="modal"></div>
+<aside class="drawer" id="drawer">
+  <div class="drawer-head"><h3>📚 مكتبتي</h3><button class="icon-btn" id="drawerClose" style="width:36px;height:36px">✕</button></div>
+  <div class="drawer-body" id="drawerBody"></div>
+</aside>
+<div class="toasts" id="toasts"></div>
+
+<script>
+'use strict';
+// ==========================================
+// بيانات المتجر الحقيقي - عدّل الروابط هنا!
+// ==========================================
+const APPS=[
+ {id:'a1',name:'برق للدردشة',dev:'Legend Labs',emoji:'💬',cat:'تواصل',rate:4.8,size:'42MB',dl:'5M+',price:0,hot:1,g:['#7c5cff','#2f7bff'],desc:'دردشة فورية مشفّرة مع مكالمات صوت وفيديو.', link:'#'},
+ {id:'a2',name:'ستوديو بكسل',dev:'PixelWorks',emoji:'🎨',cat:'إبداع',rate:4.9,size:'88MB',dl:'2M+',price:0,hot:1,g:['#ff3d9a','#8b3dff'],desc:'حرر صورك وفلاتر سينمائية وأدوات ذكاء اصطناعي.', link:'#'},
+ {id:'a3',name:'موجة ميوزك',dev:'Wave Inc.',emoji:'🎵',cat:'ترفيه',rate:4.7,size:'56MB',dl:'8M+',price:0,g:['#22d3ee','#2f7bff'],desc:'ملايين الأغاني والبودكاست بجودة نقية.', link:'#'},
+ {id:'a4',name:'درع الحماية',dev:'SecureCore',emoji:'🛡️',cat:'أدوات',rate:4.6,size:'23MB',dl:'3M+',price:0,g:['#2fe6a7','#0ea5a0'],desc:'حماية شاملة لجهازك: فحص الفيروسات وتأمين كلمات المرور.', link:'#'},
+ {id:'a5',name:'قمّة الإنتاجية',dev:'Summit Apps',emoji:'📋',cat:'إنتاجية',rate:4.8,size:'34MB',dl:'1M+',price:12,g:['#ffb020','#ff5e3d'],desc:'نظّم مهامك ومشاريعك بذكاء مع تذكيرات وتقويم متكامل.', link:'#'},
+ {id:'a6',name:'عدسة برو',dev:'LensCraft',emoji:'📸',cat:'إبداع',rate:4.9,size:'102MB',dl:'4M+',price:18,hot:1,g:['#f43f5e','#ffb020'],desc:'كاميرا احترافية بوضع ليلي خارق وتصحيح ألوان سينمائي.', link:'#'},
+ {id:'a7',name:'خريطة الرحّالة',dev:'NomadTech',emoji:'🗺️',cat:'سفر',rate:4.5,size:'67MB',dl:'900K+',price:0,g:['#2f7bff','#2fe6a7'],desc:'خرائط تعمل بدون إنترنت مع أدلة سفر محلية.', link:'#'},
+ {id:'a8',name:'لياقة+',dev:'FitZone',emoji:'💪',cat:'صحة',rate:4.7,size:'45MB',dl:'2M+',price:0,g:['#ff5470','#ff3d9a'],desc:'تمارين مخصصة وتتبع للنشاط والنوم.', link:'#'},
+];
+const GAMES=[
+ {id:'g1',name:'أساطير الصحراء',dev:'Mirage Studio',emoji:'🏜️',cat:'مغامرات',rate:4.9,size:'1.2GB',dl:'10M+',price:0,hot:1,g:['#ffb020','#ff5e3d'],desc:'عالم مفتوح شاسع.. استكشف كنوز الحضارات القديمة.', link:'#'},
+ {id:'g2',name:'نيون رايسر',dev:'Velocity Games',emoji:'🏎️',cat:'سباق',rate:4.8,size:'860MB',dl:'6M+',price:0,hot:1,g:['#22d3ee','#ff3d9a'],desc:'سباقات مستقبلية في مدن النيون بسرعة 300 كم/س.', link:'#'},
+ {id:'g3',name:'حصن الممالك',dev:'IronKeep',emoji:'🏰',cat:'استراتيجية',rate:4.7,size:'640MB',dl:'8M+',price:0,g:['#7c5cff','#2f7bff'],desc:'ابنِ مملكتك، درّب جيوشك، وتحالف مع اللاعبين.', link:'#'},
+ {id:'g4',name:'قناص الظل',dev:'BlackOps Arab',emoji:'🎯',cat:'أكشن',rate:4.6,size:'1.8GB',dl:'12M+',price:0,g:['#334155','#2fe6a7'],desc:'مهام تسلل وقنص دقيقة برسومات واقعية.', link:'#'},
+ {id:'g5',name:'لغز الأهرام',dev:'PuzzleNile',emoji:'🔺',cat:'ألغاز',rate:4.9,size:'210MB',dl:'3M+',price:8,g:['#ffb020','#7c5cff'],desc:'٥٠٠ لغز مستوحى من الأسرار الفرعونية.', link:'#'},
+ {id:'g6',name:'كرة الأبطال',dev:'GoalForge',emoji:'⚽',cat:'رياضة',rate:4.7,size:'980MB',dl:'15M+',price:0,hot:1,g:['#2fe6a7','#22d3ee'],desc:'بطولات كرة قدم أونلاين، ابنِ فريق أحلامك.', link:'#'},
+ {id:'g7',name:'مجرة النجوم',dev:'CosmoPlay',emoji:'🚀',cat:'مغامرات',rate:4.8,size:'1.4GB',dl:'4M+',price:0,g:['#2f7bff','#8b3dff'],desc:'قد سفينتك عبر المجرات في ملحمة فضائية.', link:'#'},
+ {id:'g8',name:'سيوف الساموراي',dev:'KatanaWorks',emoji:'⚔️',cat:'أكشن',rate:4.9,size:'2.1GB',dl:'7M+',price:25,g:['#ff5470','#334155'],desc:'قتال بالسيف الياباني بحركات مرسومة يدوياً.', link:'#'},
+];
+const TOPUP=[
+ {id:'t1',name:'ببجي موبايل',emoji:'🪂',unit:'شدة UC',g:['#ffb020','#ff5e3d'],packs:[['60 شدة',4.99],['325 شدة',19.99,'+25 مجاناً'],['660 شدة',37.99,'+60 مجاناً'],['1800 شدة',94.99,'+300 مجاناً']]},
+ {id:'t2',name:'فري فاير',emoji:'🔥',unit:'جواهر',g:['#ff5470','#ffb020'],packs:[['100 جوهرة',3.99],['310 جواهر',11.99,'+31 مجاناً'],['520 جوهرة',19.99,'+52 مجاناً'],['1060 جوهرة',38.99,'+106 مجاناً']]},
+ {id:'t3',name:'روبلوكس',emoji:'🧱',unit:'روبوكس',g:['#2fe6a7','#22d3ee'],packs:[['400 روبوكس',18.99],['800 روبوكس',36.99],['1700 روبوكس',74.99,'+100 مجاناً'],['4500 روبوكس',189.99,'+450 مجاناً']]},
+ {id:'t4',name:'فيفا موبايل',emoji:'⚽',unit:'نقاط FC',g:['#2f7bff','#2fe6a7'],packs:[['100 نقطة',3.99],['500 نقطة',18.99],['1050 نقطة',37.99,'+50 مجاناً'],['2200 نقطة',74.99,'+200 مجاناً']]},
+ {id:'t5',name:'كلاش أوف كلانس',emoji:'🏰',unit:'جواهر',g:['#7c5cff','#ffb020'],packs:[['80 جوهرة',3.99],['500 جوهرة',18.99],['1200 جوهرة',37.99,'+120 مجاناً'],['2500 جوهرة',74.99,'+250 مجاناً']]},
+ {id:'t6',name:'جينشن إمباكت',emoji:'🌸',unit:'كريستال',g:['#22d3ee','#ff3d9a'],packs:[['60 كريستال',3.99],['330 كريستال',18.99,'+30 مجاناً'],['1090 كريستال',56.99,'+110 مجاناً'],['2240 كريستال',114.99,'+260 مجاناً']]},
+];
+const ALL=[...APPS,...GAMES];
+const FEATURED=[
+ {ref:'g1',tag:'🏆 لعبة العام',line:'ملحمة عربية عالمية'},
+ {ref:'g2',tag:'🔥 الأكثر رواجاً',line:'سرعة. نيون. جنون.'},
+ {ref:'a2',tag:'✨ اختيار المحررين',line:'إبداع بلا حدود'},
+ {ref:'g8',tag:'⚔️ جديد وحصري',line:'طريق السيف يبدأ هنا'},
+];
+
+// ==========================================
+// المنطق البرمجي للمتجر الحقيقي
+// ==========================================
+const state={installed:new Set(),favs:new Set(),q:'',cats:{apps:'الكل',games:'الكل'},
+  topup:{game:null,pack:null,pay:'بطاقة مدى'},sound:true};
+try{const s=JSON.parse(localStorage.getItem('ostora')||'{}');
+  (s.installed||[]).forEach(x=>state.installed.add(x));(s.favs||[]).forEach(x=>state.favs.add(x));
+  if(typeof s.sound==='boolean')state.sound=s.sound;}catch(e){}
+const save=()=>{try{localStorage.setItem('ostora',JSON.stringify({installed:[...state.installed],favs:[...state.favs],sound:state.sound}))}catch(e){}};
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const fmt=n=>n.toLocaleString('ar-EG');
+
+// نظام الصوت
+let AC=null;
+function beep(freq=600,dur=.09,type='sine',vol=.12,when=0){
+  if(!state.sound)return;
+  try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();
+    if(AC.state==='suspended')AC.resume();
+    const t=AC.currentTime+when,o=AC.createOscillator(),g=AC.createGain();
+    o.type=type;o.frequency.value=freq;g.gain.setValueAtTime(vol,t);
+    g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+    o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+dur+.02);}catch(e){}
+}
+const sfx={click:()=>beep(520,.06,'triangle',.08),ok:()=>{beep(660,.1,'sine',.12);beep(880,.14,'sine',.12,.09)},
+  buy:()=>{[523,659,784,1046].forEach((f,i)=>beep(f,.16,'sine',.13,i*.1))},err:()=>beep(180,.18,'sawtooth',.07)};
+const soundBtn=$('#soundBtn');
+function renderSound(){soundBtn.textContent=state.sound?'🔊':'🔇'}
+soundBtn.onclick=()=>{state.sound=!state.sound;renderSound();save();if(state.sound)sfx.ok();toast(state.sound?'تم تشغيل الصوت 🔊':'تم كتم الصوت 🔇','info')};
+renderSound();
+
+// الإشعارات
+function toast(msg,type='ok'){
+  const icons={ok:'✅',info:'💡',warn:'⚠️',err:'⛔'};
+  const el=document.createElement('div');el.className='toast '+type;
+  el.innerHTML=`<span class="t-ic">${icons[type]}</span><span>${msg}</span>`;
+  $('#toasts').appendChild(el);
+  setTimeout(()=>{el.classList.add('out');setTimeout(()=>el.remove(),380)},3200);
+}
+
+// رسم البطاقات - التعديل الرئيسي هنا!
+function iconHTML(it,cls='app-ic'){return `<div class="${cls}" style="background:linear-gradient(140deg,${it.g[0]},${it.g[1]})">${it.emoji}</div>`}
+function cardHTML(it,i){
+  const inst=state.installed.has(it.id),fav=state.favs.has(it.id);
+  // الزر الآن رابط تحميل حقيقي إذا كان الرابط موجوداً
+  const isRealLink = it.link && it.link !== '#';
+  const btnContent = isRealLink 
+    ? `<a href="${it.link}" download class="get-btn ${inst?'done':''}" onclick="handleDownload('${it.name}', '${it.id}')">
+         <span class="lbl">${inst?'✓ تم التنزيل':'⬇ تحميل APK'}</span></a>`
+    : `<button class="get-btn ${inst?'done':''}" onclick="simulateInstall('${it.name}', '${it.id}')">
+         <span class="lbl">${inst?'✓ تم التنزيل':'تثبيت'}</span></button>`;
+         
+  return `<article class="card" style="animation-delay:${i*45}ms" data-open="${it.id}">
+    <div class="card-top">${iconHTML(it)}
+      <div><h3>${it.name} ${it.hot?'<span class="pill hot">🔥 رائج</span>':''}</h3><span class="dev">${it.dev}</span></div>
+    </div>
+    <p class="desc">${it.desc}</p>
+    <div class="card-meta"><span class="rate">★ ${it.rate}</span><span>⬇ ${it.dl}</span><span>${it.size}</span>
+      <span class="pill ${it.price?'paid':'free'}">${it.price?fmt(it.price)+' ر.س':'مجاني'}</span></div>
+    <div class="card-actions">
+      ${btnContent}
+      <button class="fav-btn ${fav?'on':''}" data-fav="${it.id}" title="المفضلة">${fav?'♥':'♡'}</button>
+    </div></article>`;
+}
+
+// دالة التعامل مع التحميل الحقيقي
+function handleDownload(name, id){
+  state.installed.add(id);
+  save();
+  refreshBtns(id);
+  updateLib();
+  sfx.ok();
+  toast(`بدأ تنزيل «${name}» بنجاح! 🚀`);
+}
+
+// دالة محاكاة للتطبيقات التي ليس لها رابط بعد
+function simulateInstall(name, id){
+  if(state.installed.has(id)){toast(`«${name}» جاهز بالفعل ✅`,'info');return}
+  toast(`جارٍ تحضير ملف «${name}»... (الرابط غير متوفر حالياً)`,'warn');
+}
+
+function match(it){const q=state.q.trim();return !q||it.name.includes(q)||it.dev.toLowerCase().includes(q.toLowerCase())||it.desc.includes(q)||it.cat.includes(q)}
+function renderSection(key,list,gridId,chipsId,countId){
+  const cats=['الكل',...new Set(list.map(x=>x.cat))];
+  $(chipsId).innerHTML=cats.map(c=>`<button class="chip ${state.cats[key]===c?'on':''}" data-cat="${key}|${c}">${c}</button>`).join('');
+  const shown=list.filter(it=>match(it)&&(state.cats[key]==='الكل'||it.cat===state.cats[key]));
+  $(gridId).innerHTML=shown.length?shown.map(cardHTML).join(''):`<div class="empty">🔭 لا توجد نتائج مطابقة.. جرّب بحثاً آخر</div>`;
+  $(countId).textContent=fmt(shown.length)+' عنصر';
+}
+function renderStore(){renderSection('apps',APPS,'#appsGrid','#appsChips','#appsCount');renderSection('games',GAMES,'#gamesGrid','#gamesChips','#gamesCount')}
+renderStore();
+
+function refreshBtns(id){
+  const inst=state.installed.has(id);
+  $$(`[data-open="${id}"] .get-btn`).forEach(b=>{
+    b.classList.toggle('done',inst);
+    const lbl=b.querySelector('.lbl');
+    if(lbl) lbl.textContent=inst?'✓ تم التنزيل':lbl.textContent;
+  });
+}
+
+function toggleFav(id){
+  const it=ALL.find(x=>x.id===id);
+  if(state.favs.has(id)){state.favs.delete(id);toast(`أُزيل «${it.name}» من المفضلة`,'info')}
+  else{state.favs.add(id);toast(`أُضيف «${it.name}» إلى المفضلة ♥`);sfx.click()}
+  save();
+  $$(`[data-fav="${id}"]`).forEach(b=>{const on=state.favs.has(id);b.classList.toggle('on',on);b.textContent=on?'♥':'♡'});
+}
+
+// النافذة المنبثقة
+const scrim=$('#scrim'),modal=$('#modal'),drawer=$('#drawer');
+function openModal(id){
+  const it=ALL.find(x=>x.id===id);if(!it)return;
+  const inst=state.installed.has(id);
+  const isRealLink = it.link && it.link !== '#';
+  const modalBtn = isRealLink
+    ? `<a href="${it.link}" download class="get-btn ${inst?'done':''}" style="width:100%;padding:14px;font-size:1rem;text-decoration:none;text-align:center" onclick="handleDownload('${it.name}', '${it.id}')">
+         <span class="lbl">${inst?'✓ تم التنزيل':'⬇ تحميل APK الآن'}</span></a>`
+    : `<button class="get-btn ${inst?'done':''}" style="width:100%;padding:14px;font-size:1rem" onclick="simulateInstall('${it.name}', '${it.id}')">
+         <span class="lbl">${inst?'✓ تم التنزيل':'تثبيت الآن'}</span></button>`;
+
+  modal.innerHTML=`<button class="close-x" id="modalX">✕</button>
+    <div class="m-hero">${iconHTML(it)}<div><h3>${it.name}</h3><span class="dev" style="color:var(--dim);font-weight:700">${it.dev} · ${it.cat}</span></div></div>
+    <div class="m-stats">
+      <div class="m-stat"><b class="rate">★ ${it.rate}</b><span>التقييم</span></div>
+      <div class="m-stat"><b>${it.dl}</b><span>تحميل</span></div>
+      <div class="m-stat"><b>${it.size}</b><span>الحجم</span></div>
+      <div class="m-stat"><b style="color:${it.price?'var(--amber)':'var(--green)'}">${it.price?fmt(it.price)+' ر.س':'مجاني'}</b><span>السعر</span></div>
+    </div>
+    <div class="shots">${[0,1,2].map(k=>`<div class="shot" style="background:linear-gradient(${150+k*40}deg,${it.g[k%2]},${it.g[(k+1)%2]})">${it.emoji}</div>`).join('')}</div>
+    <p class="m-desc">${it.desc} تجربة مصقولة بعناية، تحديثات مستمرة، ودعم كامل للغة العربية.</p>
+    ${modalBtn}`;
+  modal.classList.add('show');scrim.classList.add('show');sfx.click();
+  $('#modalX').onclick=closeAll;
+}
+function closeAll(){modal.classList.remove('show');drawer.classList.remove('show');scrim.classList.remove('show')}
+scrim.onclick=closeAll;
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
+
+// المكتبة
+function updateLib(){
+  const n=state.installed.size,b=$('#libCount');
+  b.hidden=!n;b.textContent=fmt(n);
+  const items=[...state.installed].map(id=>ALL.find(x=>x.id===id)).filter(Boolean);
+  $('#drawerBody').innerHTML=items.length?items.map(it=>`<div class="lib-item">${iconHTML(it)}
+    <h4>${it.name}<small>✓ تم التنزيل</small></h4>
+    <button onclick="removeFromLib('${it.id}')">إزالة</button></div>`).join('')
+    :`<div class="empty" style="padding:30px">مكتبتك فارغة حالياً 📭<br>حمّل أول تطبيق لك!</div>`;
+}
+function removeFromLib(id){
+  state.installed.delete(id);save();updateLib();refreshBtns(id);toast('تمت الإزالة من المكتبة','warn');
+}
+$('#libBtn').onclick=()=>{updateLib();drawer.classList.add('show');scrim.classList.add('show');sfx.click()};
+$('#drawerClose').onclick=closeAll;
+updateLib();
+
+// قسم الشحن (يبقى كما هو للمحاكاة)
+function renderTopupGames(){
+  $('#topupGames').innerHTML=TOPUP.map(t=>`<div class="tg-card ${state.topup.game===t.id?'sel':''}" data-tg="${t.id}">
+    ${iconHTML(t)}<h4>${t.name}</h4><small>${t.unit}</small></div>`).join('');
+}
+function renderPacks(){
+  const t=TOPUP.find(x=>x.id===state.topup.game);
+  $('#packs').innerHTML=t?t.packs.map((p,i)=>`<button class="pack ${state.topup.pack===i?'sel':''}" data-pack="${i}">
+    <b>${p[0]}</b><small>${p[1]} ر.س</small>${p[2]?`<span class="bonus">🎁 ${p[2]}</span>`:''}</button>`).join('')
+    :`<div class="empty" style="grid-column:1/-1;padding:18px;font-size:.8rem">اختر لعبة أولاً 👆</div>`;
+  const sel=t&&state.topup.pack!=null?t.packs[state.topup.pack]:null;
+  $('#total').textContent=sel?sel[1]+' ر.س':'— ر.س';
+  $('#coSub').textContent=t?`شحن ${t.name} — ${t.unit}`:'اختر لعبة وباقة لإتمام الطلب';
+  $('#buyBtn').disabled=!(t&&state.topup.pack!=null);
+}
+renderTopupGames();renderPacks();
+$('#pays').addEventListener('click',e=>{
+  const b=e.target.closest('.pay');if(!b)return;
+  $$('.pay').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');
+  state.topup.pay=b.dataset.pay;sfx.click();
+});
+$('#buyBtn').onclick=()=>{
+  const t=TOPUP.find(x=>x.id===state.topup.game);
+  const pid=$('#playerId').value.trim();
+  if(!t||state.topup.pack==null){toast('اختر اللعبة والباقة أولاً','warn');sfx.err();return}
+  if(pid.length<5){toast('أدخل معرّف لاعب صحيح (٥ أرقام على الأقل)','err');sfx.err();$('#playerId').focus();return}
+  const p=t.packs[state.topup.pack];
+  const btn=$('#buyBtn');btn.disabled=true;btn.textContent='⏳ جارٍ تنفيذ الشحن…';
+  setTimeout(()=>{
+    btn.textContent='⚡ اشحن الآن';btn.disabled=false;
+    toast(`تم شحن ${p[0]} في ${t.name} عبر ${state.topup.pay} 💎`);
+    sfx.buy();
+  },1100);
+};
+
+// الكاروسيل
+let slideIdx=0,slideTimer=null;
+function renderFeatured(){
+  $('#featured').innerHTML=FEATURED.map((f,i)=>{
+    const it=ALL.find(x=>x.id===f.ref);
+    return `<div class="slide ${i===0?'on':''}">
+      <div class="art" style="background:linear-gradient(150deg,${it.g[0]},${it.g[1]} 70%,#0a0e22)">${it.emoji}</div>
+      <div class="shade"></div>
+      <div class="info"><span class="tag">${f.tag}</span><h3>${it.name}</h3>
+        <div class="meta"><span class="rate">★ ${it.rate}</span><span>${f.line}</span><span>⬇ ${it.dl}</span></div>
+        <button class="btn btn-primary" data-open="${it.id}">اكتشف الآن ←</button></div></div>`;
+  }).join('')+`<div class="dots">${FEATURED.map((_,i)=>`<button data-dot="${i}" class="${i===0?'on':''}" aria-label="شريحة ${i+1}"></button>`).join('')}</div>`;
+}
+function goSlide(i){
+  slideIdx=(i+FEATURED.length)%FEATURED.length;
+  $$('.slide').forEach((s,k)=>s.classList.toggle('on',k===slideIdx));
+  $$('.dots button').forEach((d,k)=>d.classList.toggle('on',k===slideIdx));
+}
+function startCarousel(){clearInterval(slideTimer);slideTimer=setInterval(()=>goSlide(slideIdx+1),4500)}
+renderFeatured();startCarousel();
+$('#featured').addEventListener('mouseenter',()=>clearInterval(slideTimer));
+$('#featured').addEventListener('mouseleave',startCarousel);
+
+// الأحداث العامة
+document.addEventListener('click',e=>{
+  const fav=e.target.closest('[data-fav]');if(fav){e.stopPropagation();toggleFav(fav.dataset.fav);return}
+  const chip=e.target.closest('[data-cat]');if(chip){const[k,c]=chip.dataset.cat.split('|');state.cats[k]=c;sfx.click();renderStore();return}
+  const tg=e.target.closest('[data-tg]');if(tg){state.topup.game=tg.dataset.tg;state.topup.pack=null;sfx.click();renderTopupGames();renderPacks();return}
+  const pk=e.target.closest('[data-pack]');if(pk){state.topup.pack=+pk.dataset.pack;sfx.click();renderPacks();return}
+  const dot=e.target.closest('[data-dot]');if(dot){goSlide(+dot.dataset.dot);startCarousel();sfx.click();return}
+  const op=e.target.closest('[data-open]');if(op){openModal(op.dataset.open);return}
+});
+const sm=$('#searchM');
+if(sm){let t2=null;sm.addEventListener('input',e=>{clearTimeout(t2);t2=setTimeout(()=>{state.q=e.target.value;$('#search').value=e.target.value;renderStore()},180)})}
+let searchT=null;
+$('#search').addEventListener('input',e=>{clearTimeout(searchT);searchT=setTimeout(()=>{state.q=e.target.value;renderStore()},180)});
+const nav=$('#nav'),navLinks=$('#navLinks');
+$('#menuBtn').onclick=()=>{navLinks.classList.toggle('open');sfx.click()};
+navLinks.addEventListener('click',e=>{if(e.target.tagName==='A')navLinks.classList.remove('open')});
+window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>10),{passive:true});
+const secObs=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){
+  $$('.nav-links a').forEach(a=>a.classList.toggle('active',a.dataset.sec===en.target.id))}})},{rootMargin:'-40% 0px -55% 0px'});
+['apps','games','topup'].forEach(id=>secObs.observe(document.getElementById(id)));
+const revObs=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('vis');revObs.unobserve(en.target)}}),{threshold:.08});
+$$('.reveal').forEach(el=>revObs.observe(el));
+</script>
+</body>
+</html>
